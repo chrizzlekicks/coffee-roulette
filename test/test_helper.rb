@@ -5,6 +5,7 @@ require_relative '../config/environment'
 require 'rails/test_help'
 require 'capybara/rails'
 require 'capybara/minitest'
+require_relative 'support/capybara_chrome_reset'
 
 module ActiveSupport
   class TestCase
@@ -47,11 +48,13 @@ class JavascriptIntegrationTest < ActionDispatch::IntegrationTest
   Capybara.current_driver = ENV['CI'] == 'true' ? :selenium_chrome_headless : :selenium_chrome
 
   setup do
+    @previous_forgery_protection = ActionController::Base.allow_forgery_protection
     ActionController::Base.allow_forgery_protection = true
   end
 
   teardown do
     Capybara.reset_sessions!
-    ActionController::Base.allow_forgery_protection = false
+  ensure
+    ActionController::Base.allow_forgery_protection = @previous_forgery_protection
   end
 end
