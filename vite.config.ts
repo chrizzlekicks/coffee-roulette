@@ -1,14 +1,9 @@
 import { defineConfig } from 'vite';
-import solid from 'vite-plugin-solid';
+import RubyPlugin from 'vite-plugin-ruby';
+import solidPlugin from 'vite-plugin-solid';
 
 export default defineConfig({
-  plugins: [solid()],
-  server: {
-    proxy: {
-      '/api': 'http://127.0.0.1:3000',
-      '/health': 'http://127.0.0.1:3000',
-    },
-  },
+  plugins: [RubyPlugin(), solidPlugin()],
   build: {
     target: 'esnext',
     sourcemap: true,

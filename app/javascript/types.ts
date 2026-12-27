@@ -1,33 +1,23 @@
 export interface User {
-  id: string;
-  username: string;
-  active: boolean;
-}
-
-export interface Credentials {
-  username: string;
+  username: string | undefined;
   password: string;
 }
 
-export interface NewUser extends Credentials {
-  password_confirmation: string;
+export interface NewUser extends User {
+  email: string;
+  confirmPassword: string;
 }
 
-export interface ProfileUpdate {
-  username: string;
-  active: boolean;
-  password?: string;
-  password_confirmation?: string;
-  current_password?: string;
-}
+export type UserStatus = Pick<User, 'username'> & { isLoggedIn: boolean };
 
-export interface MatchParticipant {
+export interface MatchUser {
   id: string;
   username: string;
+  email: string;
 }
 
 export interface Match {
   id: string;
-  matched_at: string;
-  participants: MatchParticipant[];
+  date: string; // ISO datetime string
+  users: MatchUser[];
 }

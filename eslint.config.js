@@ -14,7 +14,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['dist/**', 'public/**'],
+    ignores: ['public/**'],
   },
   ...compat.extends(
     'airbnb-base',

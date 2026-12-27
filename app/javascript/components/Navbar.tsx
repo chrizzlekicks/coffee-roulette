@@ -7,31 +7,35 @@ const Navbar = () => {
   const { state, setState } = useAuthContext();
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await httpClient.delete('/session');
-    setState({ user: null, loading: false });
-    navigate('/', { replace: true });
+  const handleLogout = (e) => {
+    e.preventDefault();
+
+    return httpClient.delete('/logout').then(() => {
+      setState({ username: undefined, isLoggedIn: false });
+      sessionStorage.clear();
+      navigate('/');
+    });
   };
 
   return (
     <div class="navbar bg-base-100 shadow-lg">
       <div class="flex-1">
-        <A class="btn btn-ghost text-xl" href={state.user ? '/main' : '/'}>
+        <A class="btn btn-ghost text-xl" href={state.isLoggedIn ? '/main' : '/'}>
           CoffeeRoulette
         </A>
       </div>
       <div class="flex-none">
         <div class="navbar-end">
           <Show
-            when={state.user}
+            when={state.isLoggedIn}
             fallback={
               <A class="btn" href="/signin">
-                Sign in
+                Signin
               </A>
             }
           >
             <div class="flex justify-between gap-2">
-              <A class="btn" href="/settings" aria-label="Settings">
+              <A class="btn" href="/settings">
                 ⚙️
               </A>
               <button class="btn" onClick={handleLogout}>

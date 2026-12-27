@@ -1,18 +1,13 @@
-import { Navigate } from '@solidjs/router';
-import { Show, type ParentProps } from 'solid-js';
+import { Show } from 'solid-js';
 import { useAuthContext } from '../contexts/AuthContext';
+import Home from '../pages/Home';
 
-function AuthGuard(props: ParentProps) {
+function AuthGuard(props) {
   const { state } = useAuthContext();
 
   return (
-    <Show
-      when={!state.loading}
-      fallback={<div class="min-h-screen grid place-items-center">Loading...</div>}
-    >
-      <Show when={state.user} fallback={<Navigate href="/signin" />}>
-        {props.children}
-      </Show>
+    <Show when={state.isLoggedIn} fallback={<Home />}>
+      {props.children}
     </Show>
   );
 }
