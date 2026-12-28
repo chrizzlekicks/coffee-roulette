@@ -18,13 +18,16 @@ jobs:
       - run: echo "The containers have been started!"
       - name: Run migrations
         run: rails db:create && rails db:migrate
+      - name: Build frontend assets
+        run: RACK_ENV=test bin/vite build
       - name: Run tests
         env:
           CI: true
         run: bundle exec rake
 
   RuboCop:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) only ships the newest Ruby patch, and .ruby-version pins 3.2.1
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
