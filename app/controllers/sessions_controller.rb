@@ -5,11 +5,11 @@ class SessionsController < ApplicationController
     user = User.find_by(username: user_params[:username])
 
     if user.blank?
-      return render json: { message: 'Username or password seem to be wrong or non existent' }, status: :bad_request
+      return render json: { message: "Username or password seem to be wrong or non existent" }, status: :bad_request
     end
 
     unless user.authenticate(user_params[:password])
-      return render json: { message: 'Username or password seem to be wrong or non existent' },
+      return render json: { message: "Username or password seem to be wrong or non existent" },
                     status: :bad_request
     end
 
@@ -19,7 +19,7 @@ class SessionsController < ApplicationController
   end
 
   def destroy
-    return render json: { message: 'User is not logged in' }, status: :unauthorized unless is_logged_in?
+    return render json: { message: "User is not logged in" }, status: :unauthorized unless is_logged_in?
 
     log_out
   rescue StandardError
@@ -35,6 +35,6 @@ class SessionsController < ApplicationController
   def log_in(user)
     session[:user_id] = user.id
 
-    render json: { username: user.username, message: 'Session created' }, status: :created
+    render json: { username: user.username, message: "Session created" }, status: :created
   end
 end

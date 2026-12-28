@@ -50,6 +50,7 @@ With PostgreSQL running:
 
 ```sh
 bin/rails test
+bundle exec rubocop
 npm run lint
 npm run format:check
 ```

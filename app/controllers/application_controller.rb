@@ -2,7 +2,7 @@
 
 class ApplicationController < ActionController::Base
   def index
-    render 'layouts/application'
+    render "layouts/application"
   end
 
   def current_user
@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
     session.delete(:user_id)
     @current_user = nil
 
-    render json: { message: 'Session closed' }, status: :ok
+    render json: { message: "Session closed" }, status: :ok
   end
 
   def verify_authenticated

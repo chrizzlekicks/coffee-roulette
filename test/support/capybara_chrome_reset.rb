@@ -14,13 +14,13 @@ module CapybaraChromeReset
   def execute_cdp(command, params = {})
     super
   rescue Selenium::WebDriver::Error::InvalidArgumentError => e
-    raise unless command == 'Storage.clearDataForOrigin' && params[:origin] == '*' &&
-                 e.message.include?('* is not a valid URL')
+    raise unless command == "Storage.clearDataForOrigin" && params[:origin] == "*" &&
+                 e.message.include?("* is not a valid URL")
 
-    super('Network.clearBrowserCookies')
-    return unless @reset_origin.to_s.start_with?('http') && clear_all_storage?
+    super("Network.clearBrowserCookies")
+    return unless @reset_origin.to_s.start_with?("http") && clear_all_storage?
 
-    super(command, { origin: @reset_origin, storageTypes: 'local_storage' })
+    super(command, { origin: @reset_origin, storageTypes: "local_storage" })
   end
 end
 

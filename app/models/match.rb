@@ -9,7 +9,7 @@ class Match < ApplicationRecord
   def create_user_matches(users)
     users.map do |user|
       UserMatch.create!(match: self, user:)
-      MatchMailer.with(user:, matched_users: users - [user]).matched.deliver_now
+      MatchMailer.with(user:, matched_users: users - [ user ]).matched.deliver_now
     end
   end
 end

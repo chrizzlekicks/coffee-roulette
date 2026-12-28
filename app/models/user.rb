@@ -12,14 +12,14 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: true, format: {
     with: /[a-z0-9]+@[a-z]+\.[a-z]{2,3}/,
-    message: 'Please provide valid email address'
+    message: "Please provide valid email address"
   }
   validates :username, presence: true
   validates :password,
             format: {
               with: /\A(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).{12,}\z/,
-              message: 'must be at least 12 characters and contain at least one uppercase letter, ' \
-                       'one number, and one special character'
+              message: "must be at least 12 characters and contain at least one uppercase letter, " \
+                       "one number, and one special character"
             },
             if: :password_digest_changed?
 

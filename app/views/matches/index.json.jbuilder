@@ -11,4 +11,3 @@ json.array! @matches.each do |match|
     end
   end
 end
-

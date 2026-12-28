@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 class UserMatchTest < ActiveSupport::TestCase
   setup do
     @match = Match.create(date: DateTime.now)
-    @user = User.create(email: 'test@test.de', username: 'test', password: 'ValidPassword123!')
+    @user = User.create(email: "test@test.de", username: "test", password: "ValidPassword123!")
   end
 
-  test 'match_id validation' do
+  test "match_id validation" do
     user_match = UserMatch.new(user: @user)
 
     assert_not user_match.valid?
@@ -18,7 +18,7 @@ class UserMatchTest < ActiveSupport::TestCase
     end
   end
 
-  test 'user_id validation' do
+  test "user_id validation" do
     user_match = UserMatch.new(match: @match)
 
     assert_not user_match.valid?
@@ -28,7 +28,7 @@ class UserMatchTest < ActiveSupport::TestCase
     end
   end
 
-  test 'create proper user_match' do
+  test "create proper user_match" do
     user_match = UserMatch.new(match: @match, user: @user)
 
     assert user_match.valid?
